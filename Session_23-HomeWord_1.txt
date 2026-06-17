@@ -1,0 +1,31 @@
+
+Phần 1: Phân tích và Tái cấu trúc (30 điểm)
+Câu 1 — Tại sao from math import * là Anti-pattern?
+Lệnh import * nạp toàn bộ tên từ module vào namespace hiện tại mà không kiểm soát. Hậu quả cụ thể:
+
+Xung đột tên (Name collision): Nếu bạn tự viết hàm sqrt() hay dist(), nó sẽ bị ghi đè bởi hàm cùng tên từ math — hoặc ngược lại — mà không có bất kỳ cảnh báo nào.
+Ô nhiễm namespace: Đột ngột có hàng chục tên mới (sin, cos, pi, e, ...) xuất hiện, làm code khó đọc và gỡ lỗi.
+Không rõ nguồn gốc: Khi đọc code sau này, không biết sqrt() đến từ đâu — math? tự viết? import khác?
+
+Cách import an toàn và tường minh:
+python# Chỉ import đúng những gì cần dùng
+from math import sqrt, radians, sin, cos, asin
+
+# Hoặc import nguyên module, truy cập qua tiền tố
+import math
+math.sqrt(...)
+Câu 2 — Tệp đặc biệt để biến thư mục thành Package?
+Tệp __init__.py. Khi Python thấy file này trong một thư mục, nó nhận diện thư mục đó là một Package (có thể import được). File có thể để trống hoặc chứa code khởi tạo, re-export các hàm con để tiện sử dụng.
+Câu 3 — Sơ đồ cấu trúc thư mục sau tái cấu trúc:
+rikkei_logistics/
+│
+├── main.py                    # Điểm thực thi chính
+│
+├── core/                      # Package: logic nghiệp vụ cốt lõi
+│   ├── __init__.py
+│   ├── geo_calculator.py      # Module tính khoảng cách (Haversine)
+│   └── time_estimator.py      # Module tính ETA
+│
+└── utils/                     # Package: tiện ích hỗ trợ
+    ├── __init__.py
+    └── file_helper.py         # Module xử lý file/thư mục
